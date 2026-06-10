@@ -9,6 +9,16 @@ export default defineNuxtConfig({
     plugins: [tailwindcss()],
   },
   app: {
-    baseURL: process.env.NUXT_APP_BASE_URL || "/",
+    baseURL: "/my-cv/",
+    buildAssetsDir: "/static/",
+  },
+  nitro: {
+    preset: "github_pages",
+    prerender: {
+      routes: ["/"],
+    },
+  },
+  routeRules: {
+    "/**": { prerender: true },
   },
 });
